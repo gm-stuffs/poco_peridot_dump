@@ -1,0 +1,20 @@
+## missi-user 17 CP2A.260605.016 17OS4.0.261205.185507643.QCPEGL.S release-keys
+- Manufacturer: xiaomi
+- Platform: pineapple
+- Codename: peridot
+- Brand: POCO
+- Flavor: missi-user
+- Release Version: 17
+- Kernel Version: 
+- Id: CP2A.260605.016
+- Incremental: 17OS4.0.261205.185507643.QCPEGL.S
+- Tags: release-keys
+- CPU Abilist: arm64-v8a
+- A/B Device: true
+- Treble Device: true
+- Locale: en-GB
+- Screen Density: undefined
+- Fingerprint: POCO/peridot_eea/peridot:14/UKQ1.240624.001/OS4.0.1.0.XNPEU:user/release-keys
+- OTA version: 
+- Branch: missi-user-17-CP2A.260605.016-17OS4.0.261205.185507643.QCPEGL.S-release-keys
+- Repo: poco_peridot_dump
