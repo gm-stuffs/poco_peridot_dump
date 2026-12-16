@@ -1,0 +1,11 @@
+{
+    "cpufreq": {
+        "little_core_value": [2016, 1708, 1228],
+        "big_core_value": [2707, 2188, 1593],
+        "prime_core_value": [2918, 2304, 1651]
+    },
+    "gpufreq": [0, 2, 5],
+    "ddrfreq": {
+        "values": [4224000, 3686000, 3187000]
+    }
+}

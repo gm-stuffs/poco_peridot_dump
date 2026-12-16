@@ -1,0 +1,577 @@
+{
+    "CameraReclaim": {
+        "support": {
+            "quickkill_disable": true,
+            "deep_kill_support": true
+        },
+        "threshold": {
+            "pss_rss_ratio": 180,
+            "proc_rss_overlarge_threshold": 409600
+        },
+        "adj_classify_config": {
+            "last_recent_task_adj": "410:411",
+            "lock_task_adj": "420:429",
+            "recent_game_adj": "430:439",
+            "freq_restart_sysapp_adj": "620:699",
+            "special_protect_adj":"610:610"
+        },
+        "kill_configs": [
+            {
+                "name": "rss_threshold",
+                "config": {
+                    "com.tencent.mm": 1024000,
+                    "com.miui.home": 2048000,
+                    "com.miui.personalassistant": 1024000,
+                    "com.miui.miwallpaper": 1228800,
+                    "com.xiaomi.bluetooth": 307200,
+                    "com.xiaomi.xmsf:services": 102400,
+                    "com.xiaomi.mtb": 30720,
+                    "com.miui.systemAdSolution": 71680,
+                    "com.modemdebug": 20480,
+                    "com.google.process.gservices": 40960,
+                    "com.milink.service": 102400,
+                    "com.miui.mishare.connectivity": 102400,
+                    "com.miui.presale": 51200,
+                    "com.qualcomm.qti.autoregistration": 20480,
+                    "com.lbe.security.miui": 204800,
+                    "com.miui.aod": 204800,
+                    "com.miui.miwallpaper.geometry:GeometrySuperWallpaper": 1126400,
+                    "com.miui.miwallpaper.snowmountain:snowmountainSuperWallpaper": 1126400,
+                    "com.miui.miwallpaper.saturn:saturnSuperWallpaper": 1126400,
+                    "com.miui.miwallpaper.earth:earthSuperWallpaper": 1126400,
+                    "com.miui.miwallpaper.mars:marsSuperWallpaper": 1126400,
+                    "com.miui.voiceassist:core": 163840,
+                    "com.miui.securityadd": 204800,
+                    "com.miui.powerinsight": 102400,
+                    "com.mobiletools.systemhelper": 40960,
+                    "com.android.htmlviewer:remote": 81920,
+                    "com.baidu.carlife.xiaomi": 512000,
+                    "com.milink.crossdeviceservice":204800,
+                    "com.xiaomi.vtcamera":409600,
+                    "com.xiaomi.mihomemanager:app_monitor":61440,
+                    "io.wallpaperengine.weclient":307200,
+                    "org.ifaa.aidl.manager": 81900,
+                    "com.ss.android.ugc.aweme": 1024000
+                }
+            },
+            {
+                "name": "adj_threshold",
+                "config": {
+                    "com.tencent.mm": 250,
+                    "com.miui.screenrecorder": 200,
+                    "com.miui.securitycenter:ui": 250,
+                    "com.miui.securityadd": 250,
+                    "com.milink.service": 250,
+                    "com.miui.mishare.connectivity": 250,
+                    "com.android.incallui": 250,
+                    "com.android.updater": 250,
+                    "com.mi.health:device": 250,
+                    "com.xiaomi.wearable:device": 250,
+                    "com.mi.car.mobile": 250,
+                    "com.android.photopicker": 900,
+                    "com.google.android.photopicker": 900,
+                    "org.ifaa.aidl.manager": 600,
+                    "com.ss.android.ugc.aweme": 250
+                }
+            }
+        ],
+        "configs": [
+            {
+                "name": "protect_list",
+                "config": [
+                    "com.tencent.mobileqq",
+                    "com.ss.android.lark.kami",
+                    "com.ss.android.lark.saxmsa667"
+                ]
+            },
+            {
+                "name": "perceptible_list",
+                "config": [
+                    "com.miui.personalassistant",
+                    "com.xiaomi.bluetooth",
+                    "com.miui.securitycenter:ui",
+                    "com.miui.systemAdSolution",
+                    "com.google.process.gservices",
+                    "com.milink.service",
+                    "com.miui.mishare.connectivity",
+                    "com.miui.presale",
+                    "com.miui.powerinsight",
+                    "com.android.updater",
+                    "com.milink.service:core",
+                    "com.miui.securityadd",
+                    "com.mobiletools.systemhelper",
+                    "com.android.htmlviewer:remote",
+                    "com.milink.crossdeviceservice",
+                    "com.xiaomi.vtcamera",
+                    "io.wallpaperengine.weclient",
+                    "com.android.mms",
+                    "com.mi.car.mobile"
+                ]
+            },
+            {
+                "name": "light_white_list",
+                "config": [
+                    "com.tencent.mm"
+                ]
+            },
+            {
+                "name": "white_list",
+                "config": [
+                    "com.android.camera",
+                    "android.process.media",
+                    "com.android.traceur",
+                    "com.miui.home",
+                    "com.miui.fliphome",
+                    "com.miui.screenrecorder",
+                    "com.xiaomi.subscreencenter",
+                    "com.tencent.mm:push",
+                    "com.tencent.mobileqq:MSF",
+                    "com.tencent.mm:exdevice",
+                    "com.ss.android.lark.kami:wschannel",
+                    "com.ss.android.lark.saxmsa667:wschannel",
+                    "com.phonetest.application:CameraMemoryWatcher",
+                    "com.phonetest.application",
+                    "com.phonetest.stresstest",
+                    "android.camera.cts",
+                    "android.camera.cts:errorLoggingServiceProcess",
+                    "com.android.cts.verifier",
+                    "com.miui.avpressuretest",
+                    "com.android.mms:mms_service",
+                    "com.xiaomi.xmsf:services",
+                    "com.xiaomi.mtb",
+                    "com.modemdebug",
+                    "com.qualcomm.qti.autoregistration",
+                    "com.lbe.security.miui",
+                    "com.miui.aod",
+                    "com.android.incallui",
+                    "com.miui.voiceassist:core",
+                    "com.mi.health:device",
+                    "com.miui.tsmclient",
+                    "com.baidu.carlife.xiaomi",
+                    "com.android.cameraextensions",
+                    "android.process.acore",
+                    "com.xiaomi.xmsf",
+                    "com.xiaomi.xmsfkeeper",
+                    "com.mi.android.globallauncher",
+                    "com.miui.cloudservice:galleryproxy",
+                    "miui.systemui.plugin:flashlight",
+                    "com.xiaomi.mihomemanager:app_monitor",
+                    "com.xiaomi.aon",
+                    "com.google.android.projection.gearhead:car",
+                    "com.xiaomi.wearable:device",
+                    "com.phonetest.hwtts",
+                    "com.miui.gallery",
+                    "com.android.photopicker",
+                    "org.ifaa.aidl.manager",
+                    "com.android.providers.media.module"
+                ]
+            },
+            {
+                "name": "global_white_list",
+                "config": [
+                    "com.mi.android.globallauncher",
+                    "org.telegram.messenger",
+                    "org.thunderdog.challegram",
+                    "com.facebook.orca",
+                    "com.facebook.katana",
+                    "com.whatsapp",
+                    "jp.naver.line.android",
+                    "com.google.android.photopicker",
+                    "com.google.android.providers.media.module"
+                ]
+            },
+            {
+                "name": "skip_task_list",
+                "config": [
+                    "com.android.camera",
+                    "com.miui.home",
+                    "com.miui.gallery",
+                    "com.mi.android.globallauncher",
+                    "com.android.traceur",
+                    "com.xiaomi.subscreencenter",
+                    "com.miui.screenrecorder"
+                ]
+            },
+            {
+                "name": "skip_boost_list",
+                "config": [
+                    "com.miui.face",
+                    "com.xiaomi.smarthome",
+                    "client.pid",
+                    "com.miui.aoc"
+                ]
+            },
+            {
+                "name": "gps_protect_list",
+                "config": [
+                    "com.autonavi.minimap",
+                    "com.baidu.BaiduMap",
+                    "com.tencent.map",
+                    "com.google.android.apps.maps",
+                    "ru.yandex.yandexmaps",
+                    "com.waze",
+                    "com.google.earth",
+                    "com.strava",
+                    "de.komoot.android",
+                    "com.mapswithme.maps.pro",
+                    "ru.dublgis.dgismobile",
+                    "com.google.android.apps.mapslite",
+                    "com.huawei.maps.app",
+                    "com.sygic.aura",
+                    "com.alltrails.alltrails"
+                ]
+            }
+        ],
+        "killonce_configs" : [
+            {
+                "name": "kill_policy",
+                "config": {
+                    "oom_level": {
+                        "1331200": 51,
+                        "1740800": 101,
+                        "2048000": 251,
+                        "2252800": 700,
+                        "2560000": 702
+                    },
+                    "free_mem": {
+                        "102400": 400,
+                        "153600": 702,
+                        "204800": 800
+                    },
+                    "some_psi": {
+                        "99": 50,
+                        "40": 51,
+                        "30": 101,
+                        "25": 251,
+                        "20": 701,
+                        "16": 702,
+                        "12": 800,
+                        "10": 900
+                    },
+                    "deepkill_policy" : {
+                        "251": 2,
+                        "101": 4,
+                        "51": 8
+                    }
+                }
+            },
+            {
+                "name":"rekill_policy",
+                "config" : {
+                    "max_kill_count": 3,
+                    "killed_benefit_threshold": 153600,
+                    "lowadj_killed_benefit_threshold": 307200,
+                    "lowadj_interval_ms" : 60000,
+                    "reset_interval_ms" : 120000,
+                    "policy_change_psi": 20,
+                    "lowadj" : 250
+                }
+            }
+        ],
+        "ReclaimActions": {
+            "reclaim_once": {
+                "200M_psi_monitor": [
+                    {
+                        "cpu_psi_target": 40,
+                        "enable": false,
+                        "target": "307200",
+                        "trigger": {
+                            "cache": "2048000:-1",
+                            "free": "0:204800"
+                        }
+                    }
+                ],
+                "psi_monitor": [
+                    {
+                        "enable": false,
+                        "target": 204800,
+                        "cpu_psi_target": 35,
+                        "trigger": {
+                            "free": "0:204800",
+                            "cache": "2048000:-1"
+                        }
+                    }
+                ],
+                "60frames_arrived_event": [
+                    {
+                        "enable": true,
+                        "target": 307200,
+                        "cpu_psi_target": 99,
+                        "trigger": {
+                            "free": "0:307200",
+                            "cache": "1536000:-1"
+                        }
+                    }
+                ],
+                "live_motion_psi_monitor": [
+                    {
+                        "cpu_psi_target": 40,
+                        "enable": false,
+                        "target": "512000",
+                        "trigger": {
+                            "cache": "2048000:-1",
+                            "free": "0:512000"
+                        }
+                    }
+                ],
+                "3rdcam_activity_start_event":[
+                    {
+                        "enable": false,
+                        "target": 307200,
+                        "cpu_psi_target": 40,
+                        "trigger": {
+                            "free": "0:307200",
+                            "cache": "1024000:-1"
+                        }
+                    }
+                ],
+                "miuicam_activity_start_event":[
+                    {
+                        "enable": false,
+                        "target": 204800,
+                        "cpu_psi_target": 40,
+                        "trigger":{
+                            "free": "0:204800",
+                            "cache": "2048000:-1"
+                        }
+                    }
+                ],
+                "miuicam_capture_event":[
+                    {
+                        "enable": false,
+                        "target": 204800,
+                        "cpu_psi_target": 40,
+                        "trigger":{
+                            "free": "0:204800",
+                            "availablemem": "2048000:-1"
+                        }
+                    }
+                ],
+                "miuicam_activity_zoom_event":[
+                    {
+                        "enable": false,
+                        "target": "307200",
+                        "cpu_psi_target": 40,
+                        "trigger":{
+                            "free": "0:204800",
+                            "cache": "2048000:-1"
+                        }
+                    }
+                ],
+                "video_4k_dolby_event": [
+                    {
+                        "cpu_psi_target": 20,
+                        "enable": false,
+                        "target": 614400,
+                        "trigger": {
+                            "cache": "2048000:-1",
+                            "free": "0:614400"
+                        }
+                    }
+                ]
+            },
+            "kill_once":{
+                "psi_monitor": [
+                    {
+                        "enable": true,
+                        "kill_level": 0,
+                        "cpu_psi_target": 50,
+                        "trigger": {
+                            "free": "0:307200",
+                            "cache": "0:1843200",
+                            "some_mem_psi": "4:-1"
+                        }
+                    },
+                    {
+                        "enable": true,
+                        "cpu_psi_target": 50,
+                        "kill_level": 0,
+                        "trigger": {
+                            "some_mem_psi": "12:-1"
+                        }
+                    }
+                ]
+            },
+            "kill_target":{
+                "200M_scene_event": [
+                    {
+                        "cpu_psi_target": 55,
+                        "enable": false,
+                        "free_target": "512000",
+                        "target": "2048000",
+                        "trigger": {
+                            "cache": "2048000:-1",
+                            "free": "0:512000"
+                        }
+                    }
+                ],
+                "miuicam_activity_start_event":[
+                    {
+                        "enable": false,
+                        "free_target": 1024000,
+                        "target": 2048000,
+                        "kill_level": 0,
+                        "trigger":{
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ],
+                "miuicam_activity_zoom_event": [
+                    {
+                        "enable": false,
+                        "free_target": "307200",
+                        "kill_level": 0,
+                        "trigger": {
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ],
+                "miuicam_open_event":[
+                    {
+                        "enable": true,
+                        "free_target": 1024000,
+                        "target": 2867200,
+                        "kill_level": 0,
+                        "trigger":{
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ],
+                "miuicam_capture_event":[
+                    {
+                        "enable": false,
+                        "free_target": 204800,
+                        "target": 1228800,
+                        "kill_level": 0,
+                        "trigger":{
+                            "availablemem": "0:1228800"
+                        }
+                    }
+                ],
+                "miuicam_video_switch_event":[
+                    {
+                        "enable": false,
+                        "free_target": 614400,
+                        "target": 1843200,
+                        "kill_level": 0,
+                        "trigger":{
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ],
+                "3rdcam_open_event":[
+                    {
+                        "enable": true,
+                        "free_target": 512000,
+                        "target": 2048000,
+                        "kill_level": 0,
+                        "trigger": {
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ],
+                "3rdcam_activity_start_event":[
+                    {
+                        "enable": false,
+                        "free_target": 512000,
+                        "target": 2048000,
+                        "kill_level": 0,
+                        "trigger": {
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ],
+                "live_motion_scene_event": [
+                    {
+                        "cpu_psi_target": 55,
+                        "enable": false,
+                        "free_target": "512000",
+                        "target": "2048000",
+                        "trigger": {
+                            "cache": "2048000:-1",
+                            "free": "0:512000"
+                        }
+                    }
+                ],
+                "video_4k_dolby_event": [
+                    {
+                        "enable": false,
+                        "free_target": 614400,
+                        "kill_level": 0,
+                        "target": 1843200,
+                        "trigger": {
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ],
+                "60frames_arrived_event": [
+                    {
+                        "enable": true,
+                        "free_target": 1024000,
+                        "target": 2048000,
+                        "kill_level": 0,
+                        "trigger":{
+                            "availablemem": "0:-1"
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "CameraReclaim_8Gmem": {
+        "threshold": {
+            "skip_task": 1,
+            "skip_task_lower": 1,
+            "lowerAdj_freeMem_threshold": 153600,
+            "protect_locktask_num": 1,
+            "protect_gametask_num": 1
+        },
+        "killonce_configs" : [
+            {
+                "name": "kill_policy",
+                "config": {
+                    "oom_level": {
+                        "512000": 51,
+                        "614400": 100,
+                        "819200": 200,
+                        "1024000": 251,
+                        "1536000": 700,
+                        "1843200": 702
+                    },
+                    "free_mem": {
+                        "204800": 400,
+                        "327680": 702,
+                        "512000": 900
+                    },
+                    "some_psi": {
+                        "99": 50,
+                        "45": 51,
+                        "35": 101,
+                        "25": 251,
+                        "20": 701,
+                        "16": 702,
+                        "12": 800,
+                        "10": 900
+                    },
+                    "deepkill_policy" : {
+                        "251": 2,
+                        "101": 4,
+                        "51": 8
+                    }
+                }
+            },
+            {
+                "name":"rekill_policy",
+                "config" : {
+                    "max_kill_count": 3,
+                    "killed_benefit_threshold": 153600,
+                    "lowadj_killed_benefit_threshold": 307200,
+                    "lowadj_interval_ms" : 60000,
+                    "reset_interval_ms" : 120000,
+                    "policy_change_psi": 20,
+                    "lowadj" : 250
+                }
+            }
+        ]
+    }
+}
