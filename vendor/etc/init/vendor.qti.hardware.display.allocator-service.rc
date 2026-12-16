@@ -1,0 +1,10 @@
+service vendor.qti.hardware.display.allocator /vendor/bin/hw/vendor.qti.hardware.display.allocator-service
+    class hal animation
+    user system
+    group graphics drmrpc
+    capabilities SYS_NICE
+    onrestart restart surfaceflinger
+    # END Performance_MemoryEnhance
+    # MIUI ADD: Performance_turbosched
+    writepid /sys/kernel/mi_mempool/pids /sys/kernel/reserve_pool/pid /sys/module/metis/parameters/common_persist_vip_task
+    # END: Performance_turbosched
