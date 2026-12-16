@@ -1,0 +1,43 @@
+# MIUI ADD: Performance_MemoryEnhance
+# readahead
+on property:persist.sys.mtmr.readahead.enable=*
+    write /sys/kernel/mi_mtmr/readahead.enable ${persist.sys.mtmr.readahead.enable}
+    chown system system /sys/kernel/mi_mtmr/readahead/pages
+    chown system system /sys/kernel/mi_mtmr/readahead/reclaim
+
+# nomap
+on property:persist.sys.mtmr.nomap.enable=*
+    write /sys/kernel/mi_mtmr/nomap.enable  ${persist.sys.mtmr.nomap.enable}
+    chown system system /sys/kernel/mi_mtmr/nomap/cnt
+    chown system system /sys/kernel/mi_mtmr/nomap/reclaim
+
+# noncompress
+on property:persist.sys.mtmr.noncompress.enable=*
+    write /sys/kernel/mi_mtmr/noncompress.enable ${persist.sys.mtmr.noncompress.enable}
+
+# cs, dr, kcompressd, kshrinkslabd, vippagecache, dfx
+on property:persist.sys.mtmr.cs.enable=*
+    write /sys/kernel/mi_mtmr/cs.enable ${persist.sys.mtmr.cs.enable}
+    chown system system /sys/kernel/mi_mtmr/cs/app_start_pid
+    chown system system /sys/kernel/mi_mtmr/cs/controlcenter_pid
+    chown system system /sys/kernel/mi_mtmr/cs/notification_pid
+
+on property:persist.sys.mtmr.dr.enable=*
+    write /sys/kernel/mi_mtmr/dr.enable ${persist.sys.mtmr.dr.enable}
+
+on property:persist.sys.mtmr.kcompressd.enable=*
+    write /sys/kernel/mi_mtmr/kcompressd.enable ${persist.sys.mtmr.kcompressd.enable}
+    chown system system /sys/kernel/mi_mtmr/kcompressd/app_launch_scenario
+
+on property:persist.sys.mtmr.kshrinkslabd.enable=*
+    write /sys/kernel/mi_mtmr/kshrinkslabd.enable ${persist.sys.mtmr.kshrinkslabd.enable}
+    chown system system /sys/kernel/mi_mtmr/kshrinkslabd/app_launch_scenario
+
+on property:persist.sys.mtmr.vippagecache.enable=*
+    write /sys/kernel/mi_mtmr/vippagecache.enable ${persist.sys.mtmr.vippagecache.enable}
+    chown system system /sys/kernel/mi_mtmr/vippagecache/top_pid_uid
+
+on property:persist.sys.mtmr.dfx.enable=*
+    write /sys/kernel/mi_mtmr/dfx.enable ${persist.sys.mtmr.dfx.enable}
+    chown system system /sys/kernel/mi_mtmr/dfx/dfx_exp.reset
+# END Performance_MemoryEnhance
