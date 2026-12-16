@@ -1,0 +1,9 @@
+import /system/etc/init/hw/drmserver.${ro.zygote}.rc
+
+# MIUI ADD: Video_BugFixUpstream
+#on property:drm.service.enabled=true
+#    start drm
+
+#on property:drm.service.enabled=1
+#    start drm
+# END Video_BugFixUpstream

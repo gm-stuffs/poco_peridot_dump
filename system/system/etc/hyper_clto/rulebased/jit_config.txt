@@ -1,0 +1,7 @@
+[package_white_list]
+com.ss.android.ugc.aweme
+com.smile.gifmaker
+com.tencent.qqlive
+com.tencent.tmgp.sgame
+[max_ts]
+1786723200

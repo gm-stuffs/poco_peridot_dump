@@ -1,0 +1,5 @@
+[package_white_list]
+RB_PLACEHOLDER
+
+[method_black_list]
+androidx.compose.runtime

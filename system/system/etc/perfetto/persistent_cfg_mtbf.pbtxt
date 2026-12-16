@@ -1,0 +1,59 @@
+# Persistent tracing configuration. Only enabled on some devices for debugging
+# purposes when the property persist.debug.perfetto.persistent is set to 1.
+# MTBF时需要精简AOT配置来保证MTBF测试时不会出现SMB耗尽导致的卡死问题
+# 详细分析：https://mi.feishu.cn/wiki/NHRcw6eNai7938kco1gcA3g5nGb
+
+bugreport_score: 5
+bugreport_filename: "sysui.pftrace"
+unique_session_name: "sysui_persistent"
+flush_timeout_ms: 10000
+compression_type: COMPRESSION_TYPE_DEFLATE
+
+incremental_state_config {
+  # Clear incremental state every 30s to avoid unbounded memory growth from
+  # string interning.
+  clear_period_ms: 30000
+}
+
+# Buffer 0: for android.surfaceflinger.layers
+buffers {
+  size_kb: 409600
+  fill_policy: RING_BUFFER
+  transfer_on_clone: true
+  clear_before_clone: true
+}
+
+# Buffer 1: for other Winscope traces
+buffers {
+  size_kb: 2048
+  fill_policy: RING_BUFFER
+}
+
+data_sources: {
+  config {
+    name: "android.surfaceflinger.layers"
+    target_buffer: 0
+    surfaceflinger_layers_config: {
+        mode: MODE_GENERATED_BUGREPORT_ONLY
+        trace_flags: TRACE_FLAG_INPUT
+        trace_flags: TRACE_FLAG_BUFFERS
+    }
+  }
+}
+
+data_sources: {
+  config {
+    name: "com.android.wm.shell.transition"
+    target_buffer: 1
+  }
+}
+
+data_sources: {
+  config {
+    name: "android.protolog"
+    protolog_config {
+      tracing_mode: ENABLE_ALL
+    }
+    target_buffer: 1
+  }
+}
