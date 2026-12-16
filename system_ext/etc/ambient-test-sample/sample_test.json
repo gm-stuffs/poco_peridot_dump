@@ -1,0 +1,199 @@
+[
+  {
+    "request": {
+      "id": "req_01",
+      "api": "life_logger_create_session",
+      "message": "{\"jsonrpc\":\"2.0\",\"version\":\"1.0.0\",\"transaction_id\":\"test-txn-001\",\"method\":\"life_logger_create_session\",\"parameters\":{\"mode\":\"STREAMING\",\"control_config\":{\"language_code\":\"en-US\",\"conversation_time_out\":30,\"model_config\":{\"embedding_model_id\":\"MODEL_XYZ_001\",\"life_log_embedding_vector_size\":768,\"life_log_model_data_type\":\"QNN_DATATYPE_FLOAT_32\",\"life_log_model_context_bin\":{\"type\":\"file_descriptor\",\"data\":\"lle_embedding_model.bin\"}},\"enable_user_preference_matching\":true,\"enable_wakeup_monitoring\":true,\"enable_asr\":true,\"enable_sdz\":true,\"enable_odp\":true,\"odp_config\":{\"location_type_attribute\":false,\"age_attribute\":true,\"fitness_attribute\":false,\"activity_attribute\":true,\"interest_attribute\":false},\"enable_acd\":true,\"acd_config\":{\"type\":\"json_string\",\"data\":\"{\\\"contexts\\\":[{\\\"context_id\\\":\\\"QSH_LIFE_LOGGER_AUDIO_CONTEXT_ID_ENV_HOME\\\",\\\"threshold\\\":75,\\\"step_size\\\":10},{\\\"context_id\\\":\\\"QSH_LIFE_LOGGER_AUDIO_CONTEXT_ID_ENV_OFFICE\\\",\\\"threshold\\\":80,\\\"step_size\\\":15},{\\\"context_id\\\":\\\"QSH_LIFE_LOGGER_AUDIO_CONTEXT_ID_EVENT_ALARM\\\",\\\"threshold\\\":85,\\\"step_size\\\":20}]}\"}},\"data_config\":{\"type\":\"string\",\"user_pref_config\":{\"type\":\"json_string\",\"data\":\"{\\\"version\\\":\\\"1.0.0\\\",\\\"user_preference_config\\\":{\\\"policies\\\":[{\\\"id\\\":1,\\\"policy_name\\\":\\\"Politics\\\",\\\"threshold\\\":0.5469309687614441,\\\"is_positive\\\":true,\\\"embedding_id\\\":1,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_WORK\\\"},{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_HOME\\\"}]}]},{\\\"id\\\":2,\\\"policy_name\\\":\\\"Movies\\\",\\\"threshold\\\":0.5784056484699249,\\\"is_positive\\\":true,\\\"embedding_id\\\":2,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_STATIONARY\\\"},{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_WALK\\\"}]}]},{\\\"id\\\":3,\\\"policy_name\\\":\\\"Music\\\",\\\"threshold\\\":0.6703524649143219,\\\"is_positive\\\":true,\\\"embedding_id\\\":3,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_interest\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_INTEREST_UNKNOWN\\\"},{\\\"attr\\\":\\\"odp_user_interest\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_INTEREST_EXERCISE\\\"}]}]},{\\\"id\\\":4,\\\"policy_name\\\":\\\"Food\\\",\\\"threshold\\\":0.6787951767444611,\\\"is_positive\\\":true,\\\"embedding_id\\\":4,\\\"logic\\\":[{\\\"operation\\\":\\\"AND\\\",\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"speaker_id\\\",\\\"value\\\":\\\"UUID1\\\"},{\\\"attr\\\":\\\"speaker_id\\\",\\\"value\\\":\\\"UUID2\\\"}]},{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_HOME\\\"},{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_OTHER\\\"}]}]}]},{\\\"id\\\":5,\\\"policy_name\\\":\\\"Cars\\\",\\\"threshold\\\":0.6342949092388154,\\\"is_positive\\\":true,\\\"embedding_id\\\":5,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_MOTORIZED_VEHICLE\\\"},{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_BIKE\\\"}]}]},{\\\"id\\\":6,\\\"policy_name\\\":\\\"Fashion\\\",\\\"threshold\\\":0.5084455251693726,\\\"is_positive\\\":true,\\\"embedding_id\\\":6,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_age\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_AGE_YOUNG_ADULT\\\"},{\\\"attr\\\":\\\"odp_user_age\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_AGE_ADULT\\\"}]}]},{\\\"id\\\":7,\\\"policy_name\\\":\\\"Travel\\\",\\\"threshold\\\":0.5327654361724854,\\\"is_positive\\\":true,\\\"embedding_id\\\":7,\\\"logic\\\":[{\\\"operation\\\":\\\"AND\\\",\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_interest\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_INTEREST_TRAVEL\\\"},{\\\"attr\\\":\\\"odp_user_interest\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_INTEREST_UNKNOWN\\\"}]},{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_TRAVEL\\\"},{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_WORK\\\"}]}]}]},{\\\"id\\\":8,\\\"policy_name\\\":\\\"Fitness\\\",\\\"threshold\\\":0.5932390034198761,\\\"is_positive\\\":true,\\\"embedding_id\\\":8,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_fitness\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_FITNESS_HIGH\\\"},{\\\"attr\\\":\\\"odp_user_fitness\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_FITNESS_MEDIUM\\\"}]}]},{\\\"id\\\":9,\\\"policy_name\\\":\\\"Baseball\\\",\\\"threshold\\\":0.7695507884025574,\\\"is_positive\\\":true,\\\"embedding_id\\\":9,\\\"logic\\\":[{\\\"operation\\\":\\\"AND\\\",\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"speaker_id\\\",\\\"value\\\":\\\"UUID1\\\"},{\\\"attr\\\":\\\"speaker_id\\\",\\\"value\\\":\\\"UUID2\\\"}]},{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_STATIONARY\\\"},{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_WALK\\\"}]}]}]},{\\\"id\\\":10,\\\"policy_name\\\":\\\"Animals\\\",\\\"threshold\\\":0.5975435674190521,\\\"is_positive\\\":true,\\\"embedding_id\\\":10,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"audio_context_event\\\",\\\"value\\\":\\\"LIFE_LOGGER_AUDIO_CONTEXT_ID_EVENT_DOGBARKING\\\"},{\\\"attr\\\":\\\"audio_context_event\\\",\\\"value\\\":\\\"LIFE_LOGGER_AUDIO_CONTEXT_ID_EVENT_BABYCRYING\\\"}]}]},{\\\"id\\\":11,\\\"policy_name\\\":\\\"Arts\\\",\\\"threshold\\\":0.47643790245056156,\\\"is_positive\\\":true,\\\"embedding_id\\\":11,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_HOME\\\"},{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_OTHER\\\"}]}]},{\\\"id\\\":12,\\\"policy_name\\\":\\\"Gaming\\\",\\\"threshold\\\":0.5256740033626557,\\\"is_positive\\\":true,\\\"embedding_id\\\":12,\\\"logic\\\":[{\\\"operation\\\":\\\"AND\\\",\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_STATIONARY\\\"},{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_UNKNOWN\\\"}]},{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_age\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_AGE_YOUNG_ADULT\\\"},{\\\"attr\\\":\\\"odp_user_age\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_AGE_ADULT\\\"}]}]}]},{\\\"id\\\":13,\\\"policy_name\\\":\\\"Basketball\\\",\\\"threshold\\\":0.7761437654495239,\\\"is_positive\\\":true,\\\"embedding_id\\\":13,\\\"logic\\\":[{\\\"operation\\\":\\\"AND\\\",\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"speaker_id\\\",\\\"value\\\":\\\"UUID1\\\"},{\\\"attr\\\":\\\"speaker_id\\\",\\\"value\\\":\\\"UUID2\\\"}]},{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_interest\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_INTEREST_EXERCISE\\\"},{\\\"attr\\\":\\\"odp_user_interest\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_INTEREST_UNKNOWN\\\"}]}]}]}],\\\"user_preferences\\\":[{\\\"embedding_id\\\":1,\\\"policy_id\\\":1,\\\"preference\\\":\\\"Politics\\\"},{\\\"embedding_id\\\":2,\\\"policy_id\\\":2,\\\"preference\\\":\\\"Movies\\\"},{\\\"embedding_id\\\":3,\\\"policy_id\\\":3,\\\"preference\\\":\\\"Music\\\"},{\\\"embedding_id\\\":4,\\\"policy_id\\\":4,\\\"preference\\\":\\\"Food\\\"},{\\\"embedding_id\\\":5,\\\"policy_id\\\":5,\\\"preference\\\":\\\"Cars\\\"},{\\\"embedding_id\\\":6,\\\"policy_id\\\":6,\\\"preference\\\":\\\"Fashion\\\"},{\\\"embedding_id\\\":7,\\\"policy_id\\\":7,\\\"preference\\\":\\\"Travel\\\"},{\\\"embedding_id\\\":8,\\\"policy_id\\\":8,\\\"preference\\\":\\\"Fitness\\\"},{\\\"embedding_id\\\":9,\\\"policy_id\\\":9,\\\"preference\\\":\\\"Baseball\\\"},{\\\"embedding_id\\\":10,\\\"policy_id\\\":10,\\\"preference\\\":\\\"Animals\\\"},{\\\"embedding_id\\\":11,\\\"policy_id\\\":11,\\\"preference\\\":\\\"Arts\\\"},{\\\"embedding_id\\\":12,\\\"policy_id\\\":12,\\\"preference\\\":\\\"Gaming\\\"},{\\\"embedding_id\\\":13,\\\"policy_id\\\":13,\\\"preference\\\":\\\"Basketball\\\"}]}}\"},\"wakeup_config\":{\"type\":\"json_string\",\"data\":\"{\\\"version\\\":\\\"1.0.0\\\",\\\"wakeup_preference_config\\\":{\\\"policies\\\":[{\\\"id\\\":1,\\\"policy_name\\\":\\\"Making a Phone Call\\\",\\\"threshold\\\":0.6260497450828553,\\\"is_positive\\\":true,\\\"embedding_id\\\":1,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"speaker_id\\\",\\\"value\\\":\\\"UUID1\\\"},{\\\"attr\\\":\\\"speaker_id\\\",\\\"value\\\":\\\"UUID2\\\"}]}]},{\\\"id\\\":2,\\\"policy_name\\\":\\\"Sending a Text Message\\\",\\\"threshold\\\":0.8199580788612366,\\\"is_positive\\\":true,\\\"embedding_id\\\":2,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_WORK\\\"},{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_HOME\\\"}]}]},{\\\"id\\\":3,\\\"policy_name\\\":\\\"Setting an Alarm\\\",\\\"threshold\\\":0.8714121162891388,\\\"is_positive\\\":true,\\\"embedding_id\\\":3,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"audio_context_event\\\",\\\"value\\\":\\\"LIFE_LOGGER_AUDIO_CONTEXT_ID_EVENT_ALARM\\\"},{\\\"attr\\\":\\\"audio_context_event\\\",\\\"value\\\":\\\"LIFE_LOGGER_AUDIO_CONTEXT_ID_ENV_HOME\\\"}]}]},{\\\"id\\\":4,\\\"policy_name\\\":\\\"Setting a Timer\\\",\\\"threshold\\\":0.7841060996055603,\\\"is_positive\\\":true,\\\"embedding_id\\\":4,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_STATIONARY\\\"},{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_WALK\\\"}]}]},{\\\"id\\\":5,\\\"policy_name\\\":\\\"Turning On the Flashlight\\\",\\\"threshold\\\":0.5878350496292114,\\\"is_positive\\\":true,\\\"embedding_id\\\":5,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_UNKNOWN\\\"},{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_OTHER\\\"}]}]},{\\\"id\\\":6,\\\"policy_name\\\":\\\"Activating Do Not Disturb Mode\\\",\\\"threshold\\\":0.49568198919296275,\\\"is_positive\\\":true,\\\"embedding_id\\\":6,\\\"logic\\\":[{\\\"operation\\\":\\\"AND\\\",\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"speaker_id\\\",\\\"value\\\":\\\"UUID1\\\"},{\\\"attr\\\":\\\"speaker_id\\\",\\\"value\\\":\\\"UUID2\\\"}]},{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_STATIONARY\\\"},{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_UNKNOWN\\\"}]}]}]},{\\\"id\\\":7,\\\"policy_name\\\":\\\"Starting Voice Recording\\\",\\\"threshold\\\":0.6846128404140472,\\\"is_positive\\\":true,\\\"embedding_id\\\":7,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"audio_context_event\\\",\\\"value\\\":\\\"LIFE_LOGGER_AUDIO_CONTEXT_ID_AMBIENCE_SPEECH\\\"},{\\\"attr\\\":\\\"audio_context_event\\\",\\\"value\\\":\\\"LIFE_LOGGER_AUDIO_CONTEXT_ID_AMBIENCE_CONVERSATION\\\"}]}]},{\\\"id\\\":8,\\\"policy_name\\\":\\\"Going to Bed\\\",\\\"threshold\\\":0.42967909276485444,\\\"is_positive\\\":true,\\\"embedding_id\\\":8,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"audio_context_event\\\",\\\"value\\\":\\\"LIFE_LOGGER_AUDIO_CONTEXT_ID_EVENT_SNORING\\\"},{\\\"attr\\\":\\\"audio_context_event\\\",\\\"value\\\":\\\"LIFE_LOGGER_AUDIO_CONTEXT_ID_AMBIENCE_SILENT_SPL\\\"}]}]},{\\\"id\\\":9,\\\"policy_name\\\":\\\"Playing Music\\\",\\\"threshold\\\":0.7237724363803864,\\\"is_positive\\\":true,\\\"embedding_id\\\":9,\\\"logic\\\":[{\\\"operation\\\":\\\"AND\\\",\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_interest\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_INTEREST_UNKNOWN\\\"},{\\\"attr\\\":\\\"odp_user_interest\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_INTEREST_EXERCISE\\\"}]},{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"audio_context_event\\\",\\\"value\\\":\\\"LIFE_LOGGER_AUDIO_CONTEXT_ID_AMBIENCE_MUSIC\\\"},{\\\"attr\\\":\\\"audio_context_event\\\",\\\"value\\\":\\\"LIFE_LOGGER_AUDIO_CONTEXT_ID_AMBIENCE_SPEECH\\\"}]}]}]},{\\\"id\\\":10,\\\"policy_name\\\":\\\"Reading News Headlines\\\",\\\"threshold\\\":0.6917134344577789,\\\"is_positive\\\":true,\\\"embedding_id\\\":10,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_HOME\\\"},{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_WORK\\\"}]}]},{\\\"id\\\":11,\\\"policy_name\\\":\\\"Looking Up Sports Scores\\\",\\\"threshold\\\":0.7410434484481812,\\\"is_positive\\\":true,\\\"embedding_id\\\":11,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_interest\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_INTEREST_EXERCISE\\\"},{\\\"attr\\\":\\\"odp_user_interest\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_INTEREST_UNKNOWN\\\"}]}]},{\\\"id\\\":12,\\\"policy_name\\\":\\\"Checking the Weather\\\",\\\"threshold\\\":0.7551365375518799,\\\"is_positive\\\":true,\\\"embedding_id\\\":12,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_WALK\\\"},{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_RUN\\\"}]}]},{\\\"id\\\":13,\\\"policy_name\\\":\\\"Checking Calendar Events\\\",\\\"threshold\\\":0.6164744436740875,\\\"is_positive\\\":true,\\\"embedding_id\\\":13,\\\"logic\\\":[{\\\"operation\\\":\\\"AND\\\",\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"speaker_id\\\",\\\"value\\\":\\\"UUID1\\\"},{\\\"attr\\\":\\\"speaker_id\\\",\\\"value\\\":\\\"UUID2\\\"}]},{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_WORK\\\"},{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_TRAVEL\\\"}]}]}]},{\\\"id\\\":14,\\\"policy_name\\\":\\\"Creating a Quick Note\\\",\\\"threshold\\\":0.8040772438049316,\\\"is_positive\\\":true,\\\"embedding_id\\\":14,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"audio_context_event\\\",\\\"value\\\":\\\"LIFE_LOGGER_AUDIO_CONTEXT_ID_AMBIENCE_SPEECH\\\"},{\\\"attr\\\":\\\"audio_context_event\\\",\\\"value\\\":\\\"LIFE_LOGGER_AUDIO_CONTEXT_ID_ENV_OFFICE\\\"}]}]},{\\\"id\\\":15,\\\"policy_name\\\":\\\"Adding an Item to a Shopping List\\\",\\\"threshold\\\":0.8014530956745147,\\\"is_positive\\\":true,\\\"embedding_id\\\":15,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_HOME\\\"},{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_OTHER\\\"}]}]},{\\\"id\\\":16,\\\"policy_name\\\":\\\"Checking Stock Prices\\\",\\\"threshold\\\":0.8257710576057434,\\\"is_positive\\\":true,\\\"embedding_id\\\":16,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_STATIONARY\\\"},{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_MOTORIZED_VEHICLE\\\"}]}]},{\\\"id\\\":17,\\\"policy_name\\\":\\\"Calling a Ride (taxi, Uber)\\\",\\\"threshold\\\":0.7254021227359772,\\\"is_positive\\\":true,\\\"embedding_id\\\":17,\\\"logic\\\":[{\\\"operation\\\":\\\"AND\\\",\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_WALK\\\"},{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_STATIONARY\\\"}]},{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_TRAVEL\\\"},{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_OTHER\\\"}]}]}]},{\\\"id\\\":18,\\\"policy_name\\\":\\\"Finding Nearby Places\\\",\\\"threshold\\\":0.5780114650726318,\\\"is_positive\\\":true,\\\"embedding_id\\\":18,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_TRAVEL\\\"},{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_UNKNOWN\\\"}]}]},{\\\"id\\\":19,\\\"policy_name\\\":\\\"Checking Traffic Conditions\\\",\\\"threshold\\\":0.8516642391681671,\\\"is_positive\\\":true,\\\"embedding_id\\\":19,\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_MOTORIZED_VEHICLE\\\"},{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_BIKE\\\"}]}]},{\\\"id\\\":20,\\\"policy_name\\\":\\\"Opening a Navigation App\\\",\\\"threshold\\\":0.7857417941093445,\\\"is_positive\\\":true,\\\"embedding_id\\\":20,\\\"logic\\\":[{\\\"operation\\\":\\\"AND\\\",\\\"logic\\\":[{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_MOTORIZED_VEHICLE\\\"},{\\\"attr\\\":\\\"odp_user_activity\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_ACTIVITY_WALK\\\"}]},{\\\"operation\\\":\\\"OR\\\",\\\"operands\\\":[{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_TRAVEL\\\"},{\\\"attr\\\":\\\"odp_user_location_type\\\",\\\"value\\\":\\\"LIFE_LOGGER_ODP_LOCATION_TYPE_WORK\\\"}]}]}]}],\\\"wakeup_preferences\\\":[{\\\"embedding_id\\\":1,\\\"policy_id\\\":1,\\\"topic\\\":\\\"Making a Phone Call\\\"},{\\\"embedding_id\\\":2,\\\"policy_id\\\":2,\\\"topic\\\":\\\"Sending a Text Message\\\"},{\\\"embedding_id\\\":3,\\\"policy_id\\\":3,\\\"topic\\\":\\\"Setting an Alarm\\\"},{\\\"embedding_id\\\":4,\\\"policy_id\\\":4,\\\"topic\\\":\\\"Setting a Timer\\\"},{\\\"embedding_id\\\":5,\\\"policy_id\\\":5,\\\"topic\\\":\\\"Turning On the Flashlight\\\"},{\\\"embedding_id\\\":6,\\\"policy_id\\\":6,\\\"topic\\\":\\\"Activating Do Not Disturb Mode\\\"},{\\\"embedding_id\\\":7,\\\"policy_id\\\":7,\\\"topic\\\":\\\"Starting Voice Recording\\\"},{\\\"embedding_id\\\":8,\\\"policy_id\\\":8,\\\"topic\\\":\\\"Going to Bed\\\"},{\\\"embedding_id\\\":9,\\\"policy_id\\\":9,\\\"topic\\\":\\\"Playing Music\\\"},{\\\"embedding_id\\\":10,\\\"policy_id\\\":10,\\\"topic\\\":\\\"Reading News Headlines\\\"},{\\\"embedding_id\\\":11,\\\"policy_id\\\":11,\\\"topic\\\":\\\"Looking Up Sports Scores\\\"},{\\\"embedding_id\\\":12,\\\"policy_id\\\":12,\\\"topic\\\":\\\"Checking the Weather\\\"},{\\\"embedding_id\\\":13,\\\"policy_id\\\":13,\\\"topic\\\":\\\"Checking Calendar Events\\\"},{\\\"embedding_id\\\":14,\\\"policy_id\\\":14,\\\"topic\\\":\\\"Creating a Quick Note\\\"},{\\\"embedding_id\\\":15,\\\"policy_id\\\":15,\\\"topic\\\":\\\"Adding an Item to a Shopping List\\\"},{\\\"embedding_id\\\":16,\\\"policy_id\\\":16,\\\"topic\\\":\\\"Checking Stock Prices\\\"},{\\\"embedding_id\\\":17,\\\"policy_id\\\":17,\\\"topic\\\":\\\"Calling a Ride (taxi, Uber)\\\"},{\\\"embedding_id\\\":18,\\\"policy_id\\\":18,\\\"topic\\\":\\\"Finding Nearby Places\\\"},{\\\"embedding_id\\\":19,\\\"policy_id\\\":19,\\\"topic\\\":\\\"Checking Traffic Conditions\\\"},{\\\"embedding_id\\\":20,\\\"policy_id\\\":20,\\\"topic\\\":\\\"Opening a Navigation App\\\"}]}}\"}}}}"
+    },
+    "control": {
+      "wait_time_ms": 1000,
+      "blocking": true,
+      "session_tag": "instance_1"
+    },
+    "response": {
+      "message": "Session created successfully"
+    }
+  },
+  {
+    "request": {
+      "id": "req_02",
+      "api": "subscribe_ambient_data_reporting",
+      "message": "{\"jsonrpc\":\"2.0\",\"version\":\"1.0.0\",\"transaction_id\":\"test-txn-002\",\"method\":\"subscribe_ambient_data_reporting\",\"parameters\":{\"session_ids\":[\"f81d4fae-7dec-11d0-a765-00a0c91e6bf6\"]}}"
+    },
+    "control": {
+      "wait_time_ms": 500,
+      "blocking": true,
+      "session_tag": "instance_1"
+    },
+    "response": {
+      "message": "Subscribed successfully"
+    }
+  },
+  {
+    "request": {
+      "id": "req_03",
+      "api": "life_logger_start_session",
+      "message": "{\"jsonrpc\":\"2.0\",\"version\":\"1.0.0\",\"transaction_id\":\"test-txn-003\",\"session_id\":\"instance_1\",\"method\":\"life_logger_start_session\",\"parameters\":{}}"
+    },
+    "control": {
+      "wait_time_ms": 1000,
+      "blocking": true,
+      "session_tag": "instance_1"
+    },
+    "response": {
+      "message": "Session started successfully"
+    }
+  },
+  {
+    "request": {
+      "id": "req_04",
+      "api": "life_logger_stop_session",
+      "message": "{\"jsonrpc\":\"2.0\",\"version\":\"1.0.0\",\"transaction_id\":\"test-txn-004\",\"session_id\":\"instance_1\",\"method\":\"life_logger_stop_session\"}"
+    },
+    "control": {
+      "wait_time_ms": 10000,
+      "blocking": true,
+      "session_tag": "instance_1"
+    },
+    "response": {
+      "message": "Session stopped successfully"
+    }
+  },
+  {
+    "request": {
+      "id": "req_05",
+      "api": "unsubscribe_ambient_data_reporting",
+      "message": "{\"method\":\"unsubscribe_ambient_data_reporting\",\"params\":{\"session_id\":\"instance_1\"}}"
+    },
+    "control": {
+      "wait_time_ms": 500,
+      "blocking": true,
+      "session_tag": "instance_1"
+    },
+    "response": {
+      "message": "Unsubscribed successfully"
+    }
+  },
+  {
+    "request": {
+      "id": "req_06",
+      "api": "life_logger_release_session",
+      "message": "{\"jsonrpc\":\"2.0\",\"version\":\"1.0.0\",\"session_id\":\"instance_1\",\"transaction_id\":\"test-txn-006\",\"method\":\"life_logger_release_session\"}"
+    },
+    "control": {
+      "wait_time_ms": 500,
+      "blocking": true,
+      "session_tag": "instance_1"
+    },
+    "response": {
+      "message": "Session released successfully"
+    }
+  },
+  {
+    "request": {
+      "id": "sdm_req_01",
+      "api": "sdmGetSensorsList",
+      "message": "{\"jsonrpc\":2.0,\"method\":\"sdmGetSensorsList\",\"parameters\":null,\"transaction_id\":\"transaction_get_sensors_list\",\"version\":\"1.0.0\"}"
+    },
+    "control": {
+      "wait_time_ms": 500,
+      "blocking": true,
+      "session_tag": "sdm_instance_1"
+    },
+    "response": {
+      "message": "Sensor list fetched successfully"
+    }
+  },
+  {
+    "request": {
+      "id": "sdm_req_02",
+      "api": "sdmCreateSession",
+      "message": "{\"jsonrpc\":2.0,\"version\":\"1.0.0\",\"transaction_id\":\"transaction_create_session\",\"method\":\"sdmCreateSession\",\"parameters\":{}}"
+    },
+    "control": {
+      "wait_time_ms": 500,
+      "blocking": true,
+      "session_tag": "sdm_instance_1"
+    },
+    "response": {
+      "message": "SDM session created successfully"
+    }
+  },
+  {
+    "request": {
+      "id": "sdm_req_03",
+      "api": "subscribe_ambient_data_reporting",
+      "message": "{\"jsonrpc\":\"2.0\",\"version\":\"1.0.0\",\"transaction_id\":\"transaction_subscribe_sdm\",\"method\":\"subscribe_ambient_data_reporting\",\"parameters\":{\"session_ids\":[\"sdm_placeholder_session\"]}}"
+    },
+    "control": {
+      "wait_time_ms": 500,
+      "blocking": true,
+      "session_tag": "sdm_instance_1"
+    },
+    "response": {
+      "message": "Subscribed for SDM reporting successfully"
+    }
+  },
+  {
+    "request": {
+      "id": "sdm_req_04",
+      "api": "sdmSendRequest",
+      "message": "{\"jsonrpc\":2.0,\"method\":\"sdmSendRequest\",\"parameters\":{\"client_request\":{\"msg_id\":515,\"request\":{\"payload\":{\"user_attribute_filter\":1},\"permissions\":{\"technologies\":[\"SNS_TECH_MODEM\",\"SNS_TECH_LOCATION\",\"SNS_TECH_SENSORS\",\"SNS_TECH_WIFI\"]}},\"suid\":{\"suid_high\":10,\"suid_low\":789}},\"life_logger\":{\"msg_ids\":[512,513]},\"session_id\":\"sdm_instance_1\"},\"transaction_id\":\"transaction_send_request_SdmLifeLogger_1\",\"version\":\"1.0.0\"}"
+    },
+    "control": {
+      "wait_time_ms": 180000,
+      "blocking": true,
+      "session_tag": "sdm_instance_1",
+      "sensor_data_type": "on_device_personalization"
+    },
+    "response": {
+      "message": "SDM send request successful"
+    }
+  },
+  {
+    "request": {
+      "id": "sdm_req_05",
+      "api": "sdmSendRequest",
+      "message": "{\"jsonrpc\":2.0,\"method\":\"sdmSendRequest\",\"parameters\":{\"client_request\":{\"msg_id\":2,\"request\":{},\"suid\":{\"suid_high\":10,\"suid_low\":789}},\"session_id\":\"sdm_instance_1\"},\"transaction_id\":\"transaction_send_request_flush_SdmLifeLogger_2\",\"version\":\"1.0.0\"}"
+    },
+    "control": {
+      "wait_time_ms": 5000,
+      "blocking": true,
+      "session_tag": "sdm_instance_1",
+      "sensor_data_type": "on_device_personalization"
+    },
+    "response": {
+      "message": "SDM flush request successful"
+    }
+  },
+  {
+    "request": {
+      "id": "sdm_req_06",
+      "api": "unsubscribe_ambient_data_reporting",
+      "message": "{\"jsonrpc\":\"2.0\",\"version\":\"1.0.0\",\"transaction_id\":\"transaction_unsubscribe_sdm\",\"method\":\"unsubscribe_ambient_data_reporting\",\"parameters\":{\"session_ids\":[\"sdm_placeholder_session\"]}}"
+    },
+    "control": {
+      "wait_time_ms": 500,
+      "blocking": true,
+      "session_tag": "sdm_instance_1"
+    },
+    "response": {
+      "message": "Unsubscribed from SDM reporting successfully"
+    }
+  },
+  {
+    "request": {
+      "id": "sdm_req_07",
+      "api": "sdmDeleteSession",
+      "message": "{\"jsonrpc\":2.0,\"method\":\"sdmDeleteSession\",\"parameters\":{\"session_id\":\"sdm_instance_1\"},\"transaction_id\":\"transaction_delete_session\",\"version\":\"1.0.0\"}"
+    },
+    "control": {
+      "wait_time_ms": 500,
+      "blocking": true,
+      "session_tag": "sdm_instance_1"
+    },
+    "response": {
+      "message": "SDM session deleted successfully"
+    }
+  }
+]

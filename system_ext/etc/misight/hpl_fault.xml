@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<FaultRule period="60" space="7" logCntPerDay="5" statPeriod="24">
+    <Fault name="RfException">
+        <SubFault name="rfDevice" trigger="915600001" expirePeriod="730"/>
+        <SubFault name="rfMainBoard" trigger="915600002" expirePeriod="730"/>
+        <SubFault name="rfTxPA" trigger="915600003" expirePeriod="730"/>
+    </Fault>
+    <Fault name="SimException">
+        <SubFault name="simNoRecognized" trigger="915400002" cnt="2" logCnt="1" expirePeriod="730"/>
+        <SubFault name="arrearSimStatus" trigger="915300007" cnt="2" logCnt="1" expirePeriod="730"/>
+        <SubFault name="invalidCard" trigger="915300006" cnt="2" logCnt="1" expirePeriod="730"/>
+    </Fault>
+    <Fault name="CallSmsException">
+        <SubFault name="callFailureDrop" trigger="915200010" cnt="2" logCnt="1" expirePeriod="730"/>
+        <SubFault name="callFailureConnect" trigger="915200013" cnt="2" logCnt="1" expirePeriod="730"/>
+        <SubFault name="callFailureMT" trigger="915200014" cnt="2" logCnt="1" expirePeriod="730"/>
+        <SubFault name="callFailureMTSip" trigger="915200015" cnt="2" logCnt="1" expirePeriod="730"/>
+        <SubFault name="smsSendFailure" trigger="915700002" cnt="2" logCnt="1" expirePeriod="730"/>
+        <SubFault name="regVolteFailedNV" trigger="915100010" cnt="5" logCnt="2" expirePeriod="730"/>
+        <SubFault name="regVolteFailed" trigger="915100015" chkParam="UploadLog:(true)" cnt="5" logCnt="2" expirePeriod="730"/>
+    </Fault>
+    <Fault name="DataException">
+        <SubFault name="dataFakeConnection" trigger="915000004" chkParam="UploadLog:(true)" cnt="7" logCnt="3" expirePeriod="730"/>
+        <SubFault name="dataSetupError" trigger="915000006" chkParam="UploadLog:(true)" cnt="5" logCnt="2" expirePeriod="730"/>
+        <SubFault name="dataStallGame" trigger="915000007" cnt="7" logCnt="3" expirePeriod="730"/>
+        <SubFault name="dataStallMedia" trigger="915000008" cnt="7" logCnt="3" expirePeriod="730"/>
+    </Fault>
+    <Fault name="NetworkException">
+        <SubFault name="nwOos" trigger="915100012" chkParam="UploadLog:(true)" cnt="5" logCnt="2" expirePeriod="730"/>
+        <SubFault name="fivegOffline" trigger="915100017" chkParam="UploadLog:(true)" cnt="8" logCnt="4" expirePeriod="730"/>
+    </Fault>
+    <Fault name="TeleFwException">
+        <SubFault name="callSpeakerFail" trigger="915200016" cnt="2" logCnt="1" expirePeriod="730"/>
+        <SubFault name="callSpeakerSlow" trigger="915200017" cnt="2" logCnt="1" expirePeriod="730"/>
+        <SubFault name="callAudioRouteSwitchError" trigger="915200018" cnt="2" logCnt="1" expirePeriod="730"/>
+        <SubFault name="mtCallSpeakerAuto" trigger="915200019" cnt="2" logCnt="1" expirePeriod="730"/>
+        <SubFault name="callNotifyError" trigger="915200020" cnt="2" logCnt="1" expirePeriod="730"/>
+    </Fault>
+    <Fault name="ModemPowerException">
+        <SubFault name="modemSleepError" trigger="915300008" cnt="5" logCnt="2" expirePeriod="730"/>
+    </Fault>
+</FaultRule>
